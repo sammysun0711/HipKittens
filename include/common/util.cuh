@@ -55,18 +55,18 @@ constexpr int WARPGROUP_WARPS{4};
  * @brief Get the warp ID of the current thread.
  * @return The warp ID.
  */
-__device__ __forceinline__ int warpid() { return threadIdx.x >> 6; } 
+__device__ __forceinline__ int warpid() { return threadIdx.x >> 6; }        // Equivalent to threadIdx.x / 2^6 = threadIdx.x / 64
 /**
  * @brief Get the warpgroup ID of the current thread.
  * @return The warpgroup ID.
  */
-__device__ __forceinline__ int warpgroupid() { return threadIdx.x >> 8; } 
+__device__ __forceinline__ int warpgroupid() { return threadIdx.x >> 8; }   // Equivalent to threadIdx.x / 2^8 = threadIdx.x / 256
 
 /**
  * @brief Get the lane ID of the current thread within its warp.
  * @return The lane ID.
  */
-__device__ __forceinline__ int laneid() { return threadIdx.x & 0x3f; }
+__device__ __forceinline__ int laneid() { return threadIdx.x & 0x3f; }      // Equivalent to threadIdx.x % 64
 
 
 /**
@@ -114,10 +114,15 @@ __host__ __device__ inline int ceil_div(int a, int b) {
 
 #if defined(KITTENS_CDNA2)
 constexpr int MAX_SHARED_MEMORY = 65536; 
+// #elif defined(KITTENS_CDNA3)
+// constexpr int MAX_SHARED_MEMORY = 65536;
+// constexpr int NUM_XCDS = 8;
+// constexpr int CUS_PER_XCD = 38;
+// constexpr int NUM_CUS = CUS_PER_XCD * NUM_XCDS;
 #elif defined(KITTENS_CDNA3)
 constexpr int MAX_SHARED_MEMORY = 65536;
-constexpr int NUM_XCDS = 8;
-constexpr int CUS_PER_XCD = 38;
+constexpr int NUM_XCDS = 4;
+constexpr int CUS_PER_XCD = 20;
 constexpr int NUM_CUS = CUS_PER_XCD * NUM_XCDS;
 #else
 constexpr int MAX_SHARED_MEMORY = 160000;

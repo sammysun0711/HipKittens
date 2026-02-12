@@ -250,7 +250,7 @@ namespace kittens {
     
     /* ----------  WRAPPERS FOR PRETTINESS  ---------- */
     
-    template<int _height, int _width> using st_bf = st<bf16,  _height, _width>;
-    template<int _height, int _width> using st_hf = st<half,  _height, _width>;
-    template<int _height, int _width> using st_fl = st<float, _height, _width>;
+    template<int _height, int _width> using st_bf = st<bf16,  _height, _width>;      // st_bf = st + bfloat16
+    template<int _height, int _width> using st_hf = st<half,  _height, _width>;      // st_hf = st + float16
+    template<int _height, int _width> using st_fl = st<float, _height, _width>;      // st_fl = st + float32
 }
