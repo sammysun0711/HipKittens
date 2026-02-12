@@ -25,6 +25,25 @@ __device__ static inline void mfma161616(float2 (&D)[2],
     );
 }
 
+// BF16 16x16x16 MFMA (_1k variant). Operation, semantics, and data layout are defined in:
+//   - AMD Instinct MI200 (CDNA2) Instruction Set Architecture Reference Guide, Chapter 7 "Matrix Arithmetic Instructions"
+//     https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/instinct-mi200-cdna2-instruction-set-architecture.pdf
+//   - ROCm Matrix Core Programming (CDNA2/CDNA3): https://rocm.blogs.amd.com/software-tools-optimization/matrix-cores-cdna/
+//   - LLVM intrinsic list: https://github.com/llvm/llvm-project/blob/main/clang/include/clang/Basic/BuiltinsAMDGPU.def
+
+// According in https://gpuopen.com/machine-readable-isa/, https://gpuopen.com/download/machine-readable-isa/latest/
+// amdgpu_isa_cdna2.xml first introduced V_MFMA_F32_16X16X16BF16_1K, and then amdgpu_isa_cdna3.xml introduced V_MFMA_F32_16X16X16_BF16.
+// V_MFMA_F32_16X16X16_BF16 has two aliases: V_MFMA_F32_16X16X16BF16 and V_MFMA_F32_16X16X16BF16_1K,
+// <InstructionName>V_MFMA_F32_16X16X16_BF16</InstructionName>
+//     <AliasedInstructionNames>
+//     <InstructionName>V_MFMA_F32_16X16X16BF16</InstructionName>
+//     <InstructionName>V_MFMA_F32_16X16X16BF16_1K</InstructionName>
+// </AliasedInstructionNames>
+
+// But for llvm intrinsic list, it only has __builtin_amdgcn_mfma_f32_16x16x16bf16_1k, no __builtin_amdgcn_mfma_f32_16x16x16bf16 variant.
+// So the _1k variant has no speciall meaning (or in other word, not well-documention in original LLVM PR and review process:
+// [AMDGPU] gfx90a support: https://github.com/llvm/llvm-project/commit/a8d9d50762c42d726274d3f1126ec97ff96e2a22
+// Review: https://reviews.llvm.org/D96906
 __device__ static inline void mfma161616(float2 (&D)[2],
                                         const bf16_2 (&A)[2],
                                         const bf16_2 (&B)[2],
